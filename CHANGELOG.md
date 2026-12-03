@@ -1,5 +1,16 @@
 # Changelog
 
+## [v0.1.3](https://github.com/gr1m0h/vimpin/compare/v0.1.2...v0.1.3) - 2026-12-03
+
+- chore(deps): update actions/setup-go action to v7.1.0 by @renovate[bot] in https://github.com/gr1m0h/vimpin/pull/36
+- chore(deps): update songmu/tagpr action to v1.22.0 by @renovate[bot] in https://github.com/gr1m0h/vimpin/pull/34
+- fix(deps): update module golang.org/x/mod to v0.43.0 by @renovate[bot] in https://github.com/gr1m0h/vimpin/pull/35
+- chore(renovate): adopt the shared OSS preset by @gr1m0h in https://github.com/gr1m0h/vimpin/pull/38
+- chore: sync shared OSS settings by @gr1m0h-baseline[bot] in https://github.com/gr1m0h/vimpin/pull/40
+- chore(deps): update gr1m0h/.github action to v1.1.13 by @renovate[bot] in https://github.com/gr1m0h/vimpin/pull/41
+- ci: attest release build provenance by @gr1m0h in https://github.com/gr1m0h/vimpin/pull/42
+- chore: sync shared OSS settings by @gr1m0h-baseline[bot] in https://github.com/gr1m0h/vimpin/pull/43
+
 ## [v0.1.2](https://github.com/gr1m0h/vimpin/compare/v0.1.1...v0.1.2) - 2026-10-23
 
 - chore: sync baseline files from gr1m0h/.github by @gr1m0h-baseline[bot] in https://github.com/gr1m0h/vimpin/pull/17
