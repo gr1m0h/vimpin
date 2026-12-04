@@ -13,6 +13,7 @@ workflows:
         - 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
         - 'cicd-sensor/cicd-sensor-action@2bc31a18949a77cd5f5bd452f24f00fbb507cdf6'
         - 'goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de'
+    '.github/workflows/scorecard.yml': []
     '.github/workflows/security.yml': []
     '.github/workflows/tagpr.yml': []
 dependencies:
