@@ -8,7 +8,6 @@ name: tagpr
 #   tagpr:minor / tagpr:major (default: patch).
 #
 # The release job consumes the tag from tagpr in the same workflow run.
-# This avoids relying on a tag push made with GITHUB_TOKEN to trigger a run.
 
 on:
   push:
@@ -19,10 +18,9 @@ permissions:
 
 jobs:
   tagpr:
-    uses: gr1m0h/.github/.github/workflows/tagpr.yml@b4e9c214a74584003398212135c5718b958faf77 # v1.1.17
-    permissions:
-      contents: write
-      pull-requests: write
+    uses: gr1m0h/.github/.github/workflows/tagpr-app.yml@e9776e6eb2a17c7247e14989266e90e1de51dc2e # v1.1.20
+    secrets:
+      TAGPR_APP_PRIVATE_KEY: ${{ secrets.TAGPR_APP_PRIVATE_KEY }}
 
   release:
     needs: tagpr
