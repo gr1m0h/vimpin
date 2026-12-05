@@ -1,5 +1,18 @@
 # Changelog
 
+## [v0.1.4](https://github.com/gr1m0h/vimpin/compare/v0.1.3...v0.1.4) - 2026-12-05
+
+- chore: sync shared OSS settings by @gr1m0h-baseline[bot] in https://github.com/gr1m0h/vimpin/pull/45
+- chore(deps): update gr1m0h/.github action to v1.1.14 by @renovate[bot] in https://github.com/gr1m0h/vimpin/pull/44
+- chore: sync shared OSS settings by @gr1m0h-baseline[bot] in https://github.com/gr1m0h/vimpin/pull/48
+- chore: sync shared OSS settings by @gr1m0h-baseline[bot] in https://github.com/gr1m0h/vimpin/pull/49
+- chore(deps): update gr1m0h/.github action to v1.1.17 by @renovate[bot] in https://github.com/gr1m0h/vimpin/pull/47
+- ci: use the release App for Tagpr by @gr1m0h in https://github.com/gr1m0h/vimpin/pull/51
+- chore: sync shared OSS settings by @gr1m0h-baseline[bot] in https://github.com/gr1m0h/vimpin/pull/52
+- chore(deps): update gr1m0h/.github action to v1.1.22 by @renovate[bot] in https://github.com/gr1m0h/vimpin/pull/50
+- ci: disable checkout credential persistence by @gr1m0h in https://github.com/gr1m0h/vimpin/pull/53
+- ci: require approval before publishing vimpin releases by @gr1m0h in https://github.com/gr1m0h/vimpin/pull/54
+
 ## [v0.1.3](https://github.com/gr1m0h/vimpin/compare/v0.1.2...v0.1.3) - 2026-12-03
 
 - chore(deps): update actions/setup-go action to v7.1.0 by @renovate[bot] in https://github.com/gr1m0h/vimpin/pull/36
