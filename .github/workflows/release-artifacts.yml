@@ -9,12 +9,15 @@ on:
         type: string
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
+    environment: build
     permissions:
       attestations: write
-      contents: write
+      contents: read
       id-token: write
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - uses: cicd-sensor/cicd-sensor-action@2bc31a18949a77cd5f5bd452f24f00fbb507cdf6 # v0.0.41
         with:
@@ -34,7 +37,7 @@ jobs:
       - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
           version: latest
-          args: release --clean
+          args: release --clean --skip=publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Attest the release artifacts
@@ -44,3 +47,44 @@ jobs:
             dist/vimpin_*.tar.gz
             dist/vimpin_*.zip
             dist/checksums.txt
+            dist/CHANGELOG.md
+      - name: Upload the attested release assets
+        id: upload
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: vimpin-release-${{ github.run_attempt }}
+          path: |
+            dist/vimpin_*.tar.gz
+            dist/vimpin_*.zip
+            dist/checksums.txt
+            dist/CHANGELOG.md
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: publish
+    permissions:
+      attestations: read
+      contents: write
+    steps:
+      - uses: cicd-sensor/cicd-sensor-action@2bc31a18949a77cd5f5bd452f24f00fbb507cdf6 # v0.0.41
+        with:
+          enable-html-report: 'false'
+          enable-attestation-artifact: 'false'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: .github/actions/publish-release
+          persist-credentials: false
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact-id }}
+          path: release-assets
+      - uses: ./.github/actions/publish-release
+        with:
+          tag: ${{ inputs.tag }}
+          artifact-directory: release-assets
+        env:
+          GH_TOKEN: ${{ github.token }}

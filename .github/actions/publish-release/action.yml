@@ -1,0 +1,18 @@
+name: Publish the attested vimpin release
+description: Verify the release artifacts and publish the existing Tagpr draft.
+inputs:
+  tag:
+    description: Stable release tag created by Tagpr.
+    required: true
+  artifact-directory:
+    description: Directory containing the release archives, checksums.txt, and release notes.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Verify and publish the draft release
+      shell: bash
+      working-directory: ${{ inputs.artifact-directory }}
+      env:
+        RELEASE_TAG: ${{ inputs.tag }}
+      run: bash "$GITHUB_ACTION_PATH/publish.sh"

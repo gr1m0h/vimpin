@@ -1,8 +1,8 @@
 name: tagpr
-# Maintains a release PR on every push to main. Merging the PR cuts the
-# next semver tag, and GoReleaser publishes a GitHub Release with
-# auto-generated notes (.goreleaser.yaml changelog), cross-platform binaries,
-# and build provenance attestations.
+# Tagpr updates the release PR on every push to main and creates a draft
+# when that PR is merged. The build job produces the archives and release
+# notes with GoReleaser and attests them. After approval in the publish
+# environment, the publish job verifies the artifacts and publishes the draft.
 #
 # Bump kind is controlled by labels on merged PRs:
 #   tagpr:minor / tagpr:major (default: patch).
