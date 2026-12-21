@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.1.5](https://github.com/gr1m0h/vimpin/compare/v0.1.4...v0.1.5) - 2026-12-21
+
+- fix(deps): update module golang.org/x/mod to v0.44.0 by @renovate[bot] in https://github.com/gr1m0h/vimpin/pull/55
+- chore(deps): update cicd-sensor/cicd-sensor-action action to v0.0.42 by @renovate[bot] in https://github.com/gr1m0h/vimpin/pull/57
+
 ## [v0.1.4](https://github.com/gr1m0h/vimpin/compare/v0.1.3...v0.1.4) - 2026-12-05
 
 - chore: sync shared OSS settings by @gr1m0h-baseline[bot] in https://github.com/gr1m0h/vimpin/pull/45
